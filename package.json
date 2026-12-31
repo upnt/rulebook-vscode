@@ -1,0 +1,53 @@
+{
+  "name": "rulebook",
+  "displayName": "rulebook",
+  "description": "One language server for the servers your project declares (rulebook.toml) and the ones you use everywhere",
+  "publisher": "upnt",
+  "license": "MIT",
+  "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/upnt/rulebook-vscode"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "rulebook",
+      "properties": {
+        "rulebook.path": {
+          "type": "string",
+          "default": "rulebook",
+          "description": "The rulebook command (looked up in PATH)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "rulebook.restart",
+        "title": "rulebook: Restart the language server"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ."
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "~1.90.0",
+    "@vscode/test-electron": "^4.0.0",
+    "typescript": "^5.6.0"
+  }
+}
